@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Dreamy Sparkle Universe 🌸</title>
+    <style>
+        /* Premium Barbie Aesthetic Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Updock&display=swap');
+
+        /* CSS Variables for Cohesive Soft-Pink & Glitter-Yellow Palette */
+        :root {
+            --pink-cloud: #ffd3e8;
+            --yellow-glitter: #fff9a6;
+            --bold-magenta: #ff4a9b;
+            --soft-white: rgba(255, 255, 255, 0.85);
+            --dark-pink: #d12e75;
+        }
+
+        /* Base & Animated Cloudy Cosmic Background */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Enforce custom cursor style strictly on desktop devices */
+        @media (pointer: fine) {
+            * {
+                cursor: none;
+            }
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--pink-cloud) 0%, var(--yellow-glitter) 100%);
+            overflow-x: hidden;
+            position: relative;
+            color: #4a4a4a;
+        }
+
+        /* Animated Universe/Cosmic Background */
+        #universe-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Cloud Layer 1 */
+        .cloud-overlay {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+            top: -50%;
+            left: -50%;
+            animation: drift 40s linear infinite;
+        }
+
+        /* 3D Orbiting Universe Ring Element */
+        .cosmic-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 300px;
+            border: 2px dashed rgba(255, 249, 166, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotateX(70deg) rotateY(0deg);
+            animation: orbitRing 25s linear infinite;
+            box-shadow: 0 0 20px rgba(255, 211, 232, 0.2);
+        }
+
+        /* Floating Stars & Constellations */
+        .constellation-star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite alternate;
+            box-shadow: 0 0 10px #fff, 0 0 20px var(--yellow-glitter);
+        }
+
+        /* Interactive Sparkle Canvas */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* --- Header Styles --- */
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Updock', cursive, sans-serif !important;
+            font-size: 5rem !important;
+            color: var(--bold-magenta);
+            text-shadow: 3px 3px 0px #fff, -2px -2px 0px var(--yellow-glitter), 0 0 15px rgba(255,74,155,0.4);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            animation: bounceFloat 4s ease-in-out infinite;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--dark-pink);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Sound Control Bar */
+        .control-panel {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            background: #fff;
+            border: 3px solid var(--bold-magenta);
+            color: var(--bold-magenta);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--bold-magenta);
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 100;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--bold-magenta);
+            background: var(--pink-cloud);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--bold-magenta);
+        }
+
+        /* --- Layout Grid --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Card Aesthetics */
+        .card {
+            background: var(--soft-white);
+            border: 4px solid #fff;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(255, 74, 155, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(8px);
+            border-top: 5px solid var(--yellow-glitter);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 74, 155, 0.2);
+        }
+
+        .card-title {
+            color: var(--bold-magenta);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px dashed var(--pink-cloud);
+            padding-bottom: 8px;
+        }
+
+        /* Activity 1: Indira Gandhi Quote Generator */
+        .quote-box {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #5a5a5a;
+            line-height: 1.6;
+            margin: 15px 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        /* Activity 2: Interactive Barbie Dresser */
+        .barbie-workspace {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .doll-preview {
+            width: 120px;
+            height: 180px;
+            border-radius: 15px;
+            background: #fff5fa;
+            border: 3px solid var(--pink-cloud);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            box-shadow: inset 0 0 10px rgba(255, 74, 155, 0.1);
+        }
+
+        .doll-clothing {
+            position: absolute;
+            font-size: 2.5rem;
+            bottom: 10px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .closet-items {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .item-peg {
+            font-size: 1.8rem;
+            padding: 8px;
+            background: white;
+            border: 2px solid var(--pink-cloud);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .item-peg:hover {
+            transform: scale(1.2) rotate(5deg);
+            background: var(--yellow-glitter);
+        }
+
+        /* Activity 3: Cosmic Fortune & Fashion Generator */
+        .fortune-display {
+            text-align: center;
+            font-weight: bold;
+            color: var(--dark-pink);
+            font-size: 1.1rem;
+            margin: 15px 0;
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid var(--yellow-glitter);
+        }
+
+        /* Activity 4: Catch the Sparkles Game */
+        .game-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: #ffe9f3;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid var(--pink-cloud);
+        }
+
+        .game-score {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-weight: bold;
+            color: var(--bold-magenta);
+            background: white;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            border: 1px solid var(--pink-cloud);
+        }
+
+        .game-player {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            width: 60px;
+            height: 12px;
+            background: var(--bold-magenta);
+            border-radius: 6px;
+            transform: translateX(-50%);
+            box-shadow: 0 0 8px var(--bold-magenta);
+        }
+
+        .game-falling-star {
+            position: absolute;
+            font-size: 1.5rem;
+            top: -30px;
+            left: 50%;
+            user-select: none;
+        }
+
+        /* Custom Custom-Cursor Visual Follower */
+        #magic-wand-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 10%, var(--yellow-glitter) 70%);
+            pointer-events: none;
+            z-index: 10000;
+            box-shadow: 0 0 10px #fff, 0 0 20px var(--bold-magenta);
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+
+        @media (pointer: fine) {
+            #magic-wand-cursor {
+                display: block;
+            }
+        }
+
+        /* Keyframe Animations */
+        @keyframes drift {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes orbitRing {
+            0% { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(0deg); }
+            100% { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes bounceFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        /* Footer styling */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--dark-pink);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sparkle system assets -->
+    <div id="magic-wand-cursor"></div>
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Universe Space Background -->
+    <div id="universe-container">
+        <div class="cloud-overlay"></div>
+        <div class="cosmic-ring"></div>
+    </div>
+
+    <!-- Title and Header Area -->
+    <header>
+        <h1>🌸 Dreamy Sparkle Universe 🌸</h1>
+        <p class="subtitle">Cloudy Pink x Glitter Yellow Playzone</p>
+        
+        <!-- Interactive Sounds -->
+        <div class="control-panel">
+            <button class="btn" onclick="toggleAtmosphereSound()">🎵 Ambient Cosmic Sound</button>
+            <button class="btn" onclick="playSparkleChime()">✨ Play Sparkle sound</button>
+        </div>
+    </header>
+
+    <!-- Main Grid Content -->
+    <main class="main-container">
+
+        <!-- Card 1: Indira Gandhi Quotes -->
+        <div class="card">
+            <h2 class="card-title">📖 Wisdom of Indira Gandhi</h2>
+            <p>Thought-provoking inspiration directly from one of history's most powerful leaders:</p>
+            <div class="quote-box" id="quote-display">"You cannot shake hands with a clenched fist."</div>
+            <button class="btn" style="width: 100%;" onclick="nextQuote()">Receive More Wisdom</button>
+        </div>
+
+        <!-- Card 2: Interactive Barbie Outfit Assembler -->
+        <div class="card">
+            <h2 class="card-title">💅 Barbie Dress-Up Box</h2>
+            <p style="margin-bottom: 12px;">Mix and match pastel fashion to find the ultimate cute outfit combo:</p>
+            <div class="barbie-workspace">
+                <div class="doll-preview" id="doll-base">
+                    👩🏼
+                    <div class="doll-clothing" id="active-clothing">👗</div>
+                </div>
+                <div class="closet-items">
+                    <span class="item-peg" onclick="dressDoll('👗')">👗</span>
+                    <span class="item-peg" onclick="dressDoll('🎀')">🎀</span>
+                    <span class="item-peg" onclick="dressDoll('👒')">👒</span>
+                    <span class="item-peg" onclick="dressDoll('🕶️')">🕶️</span>
+                    <span class="item-peg" onclick="dressDoll('🩰')">🩰</span>
+                    <span class="item-peg" onclick="dressDoll('👑')">👑</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Cosmic Fashion & Style Fortune -->
+        <div class="card">
+            <h2 class="card-title">🔮 Cosmic Style Teller</h2>
+            <p>Generate matching pastel fashion combinations guided directly by the stars:</p>
+            <div class="fortune-display" id="fortune-output">Your future is looking bright! Wear shiny yellow gold earrings.</div>
+            <button class="btn" style="width: 100%;" onclick="revealStyleFortune()">Divined Style Forecast</button>
+        </div>
+
+        <!-- Card 4: Catch the Falling Star Minigame -->
+        <div class="card" style="grid-column: 1 / -1;">
+            <h2 class="card-title">⭐ Catch The Sparkles Game</h2>
+            <p style="margin-bottom: 12px;">Use your mouse to slide the platform left/right to capture falling cosmic stardust!</p>
+            <div class="game-wrapper" id="game-zone">
+                <div class="game-score">Captured: <span id="game-score-val">0</span></div>
+                <div class="game-falling-star" id="game-star">✨</div>
+                <div class="game-player" id="game-paddle"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Created with Love, Sparkles, and Pixie Dust ✨ 2026</p>
+    </footer>
+
+    <!-- AUDIO GENERATORS (No External Hosting Files Needed!) -->
+    <script>
+        // Web Audio Context Synthesizer to make instant, lag-free sparkles/music
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        // Sparkling Chime Synthesizer sound
+        function playSparkleChime() {
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const now = audioCtx.currentTime;
+            
+            // Generate standard chord sequence nodes
+            for (let i = 0; i < 4; i++) {
+                const osc = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                osc.type = 'sine';
+                // Higher frequencies create bell-like sparkling audio
+                osc.frequency.setValueAtTime(800 + (i * 300) + Math.random() * 150, now + (i * 0.08));
+                
+                gainNode.gain.setValueAtTime(0.15, now + (i * 0.08));
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.5 + (i * 0.1));
+                
+                osc.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                osc.start(now + (i * 0.08));
+                osc.stop(now + 0.6 + (i * 0.1));
+            }
+        }
+
+        // Looping Cosmic Ambient Background Synth Sound
+        let ambientOsc = null;
+        let ambientGain = null;
+
+        function toggleAtmosphereSound() {
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            if (ambientOsc) {
+                // Fade out sound and stop
+                ambientGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+                setTimeout(() => {
+                    ambientOsc.stop();
+                    ambientOsc = null;
+                }, 600);
+            } else {
+                ambientOsc = audioCtx.createOscillator();
+                ambientGain = audioCtx.createGain();
+
+                ambientOsc.type = 'triangle';
+                ambientOsc.frequency.setValueAtTime(110, audioCtx.currentTime); // Low soothing drone
+
+                ambientGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                ambientGain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 1.5); // soft entry
+
+                // Low-pass Filter node to soften cosmic ambiance
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(300, audioCtx.currentTime);
+
+                ambientOsc.connect(filter);
+                filter.connect(ambientGain);
+                ambientGain.connect(audioCtx.destination);
+
+                ambientOsc.start();
+            }
+        }
+    </script>
+
+    <!-- CONTENT DATA & GAME LOGIC SCRIPTS -->
+    <script>
+        // Content Databases
+        const indiraQuotes = [
+            "\"You cannot shake hands with a clenched fist.\"",
+            "\"The power to question is the basis of all human progress.\"",
+            "\"Forgiveness is a virtue of the brave.\"",
+            "\"My grandfather once told me that there were two kinds of people: those who do the work and those who take the credit.\"",
+            "\"There are two kinds of people: those who float through life, and those who struggle against the tide.\""
+        ];
+
+        const styleFortunes = [
+            "Your stars alignment says: Wear sparkling pink gloss today! 💄",
+            "Perfect cosmic outfit combo: A soft yellow sweater with matching gold jewelry. 💛",
+            "Unleash your inner Barbie! Wear pastel ribbons in your hair. 🎀",
+            "Universe style hint: Soft platform boots mixed with classic denim looks magical. 🩰",
+            "Today is a statement day! Accessorize with a giant bold handbag. 👜"
+        ];
+
+        // 1. Quote Display Rotation
+        let currentQuoteIndex = 0;
+        function nextQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % indiraQuotes.length;
+            document.getElementById('quote-display').innerText = indiraQuotes[currentQuoteIndex];
+        }
+
+        // 2. Barbie Dressing Box
+        function dressDoll(clothingEmoji) {
+            document.getElementById('active-clothing').innerText = clothingEmoji;
+        }
+
+        // 3. Style Fortunes
+        function revealStyleFortune() {
+            const index = Math.floor(Math.random() * styleFortunes.length);
+            document.getElementById('fortune-output').innerText = styleFortunes[index];
+        }
+
+        // 4. Stars Generation inside the Background Universe
+        const universe = document.getElementById('universe-container');
+        for (let i = 0; i < 60; i++) {
+            const star = document.createElement('div');
+            star.className = 'constellation-star';
+            const size = Math.random() * 4 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            universe.appendChild(star);
+        }
+
+        // 5. Canvas Glitter Cursor Trail Physics
+        const canvas = document.getElementById('sparkle-canvas');
+        const ctx = canvas.getContext('2d');
+        const wand = document.getElementById('magic-wand-cursor');
+
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                // Randomized velocities to create cloud burst dispersion
+                this.vx = (Math.random() - 0.5) * 4;
+                this.vy = (Math.random() - 0.5) * 4;
+                this.size = Math.random() * 8 + 3;
+                this.alpha = 1;
+                this.color = Math.random() > 0.5 ? '#ff4a9b' : '#fff9a6'; // Pink or glitter yellow sparkles
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= 0.02;
+                this.size *= 0.95;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fillStyle = this.color;
+                
+                // Draw sparkling star shape particles
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            // Update custom cursor alignment coordinates
+            wand.style.left = e.clientX + 'px';
+            wand.style.top = e.clientY + 'px';
+
+            // Generate sparkles trail continuously
+            for (let i = 0; i < 3; i++) {
+                particles.push(new Particle(e.clientX, e.clientY));
+            }
+        });
+
+        // 💥 Sparkle Explosion Burst on Click
+        window.addEventListener('click', (e) => {
+            // Play sound instantly on click
+            playSparkleChime();
+            
+            // Spawn a large burst of particles at the exact click point
+            for (let i = 0; i < 15; i++) {
+                let p = new Particle(e.clientX, e.clientY);
+                // Give click particles higher initial velocities for a dramatic splash effect
+                p.vx = (Math.random() - 0.5) * 8;
+                p.vy = (Math.random() - 0.5) * 8;
+                p.size = Math.random() * 10 + 4;
+                particles.push(p);
+            }
+        });
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.alpha > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // 6. Interactive Star Catcher Arcade Minigame
+        const gameZone = document.getElementById('game-zone');
+        const paddle = document.getElementById('game-paddle');
+        const gameStar = document.getElementById('game-star');
+        const scoreVal = document.getElementById('game-score-val');
+
+        let paddleX = 170; // Middle initial state
+        let starX = Math.random() * 300 + 20;
+        let starY = -30;
+        let score = 0;
+        let starSpeed = 3;
+
+        // Mouse controls paddle easily inside boundaries
+        gameZone.addEventListener('mousemove', (e) => {
+            const rect = gameZone.getBoundingClientRect();
+            let relativeX = e.clientX - rect.left;
+            // Bound inside canvas margins
+            if (relativeX < 30) relativeX = 30;
+            if (relativeX > rect.width - 30) relativeX = rect.width - 30;
+            
+            paddleX = relativeX;
+            paddle.style.left = paddleX + 'px';
+        });
+
+        function runGame() {
+            starY += starSpeed;
+            if (starY > 220) { // Missed stardust
+                resetStar();
+            }
+
+            // Hit boundaries calculations
+            const hitZoneTop = 195;
+            if (starY >= hitZoneTop && starY <= hitZoneTop + 15) {
+                const paddleMin = paddleX - 40;
+                const paddleMax = paddleX + 40;
+                if (starX >= paddleMin && starX <= paddleMax) {
+                    score++;
+                    scoreVal.innerText = score;
+                    resetStar();
+                    starSpeed += 0.3; // increase challenge speeds
+                }
+            }
+
+            gameStar.style.top = starY + 'px';
+            gameStar.style.left = starX + 'px';
+
+            requestAnimationFrame(runGame);
+        }
+
+        function resetStar() {
+            starY = -30;
+            const rect = gameZone.getBoundingClientRect();
+            starX = Math.random() * (rect.width - 40) + 20;
+        }
+
+        // Boot minigame automatically loop
+        runGame();
+
+    </script>
+</body>
+</html>
